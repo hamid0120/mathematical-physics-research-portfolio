@@ -1,0 +1,377 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs,array,longtable,enumitem}
+\usepackage{xcolor,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,pdfauthor={Hamid Mustafa},pdftitle={Reality-Stitching: Semantic Compatibility, Quantum Projection, and Statistical Reconstruction of Causal Posets},pdfcreator={pdflatex}}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\C}{\mathcal C}
+\newcommand{\T}{\mathcal T}
+\title{Reality-Stitching: Semantic Compatibility, Quantum Projection, and Statistical Reconstruction of Causal Posets\\\large A proof-and-conjecture research dossier, versions 1.0--14.0}
+\author{Hamid Mustafa\\[2pt]\small Independent Mathematical Physics Research Program}
+\date{Research dossier -- December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Reality-Stitching is a proposed pre-geometric framework in which local observer horizons carry partially independent theories, observables, and probability assignments. A stitching operation attempts to reconcile these contexts, while sequential order-ideal growth supplies a candidate route from local consistency data to causal partial orders. This paper separates rigorous mathematical components from the still-open physical bridges. We prove a disjoint-many-sorted amalgamation result and a categorical uniqueness criterion; formulate finite-dimensional quantum relative-entropy projection and the Euclidean projection of a PR-box correlator onto the quantum CHSH region; establish order-preserving ideal attachment and exact chain-count recurrences; give a conditional endpoint-suppression bound and the Dilworth implication from sublinear width to diverging height; and derive the four-dimensional Minkowski past-volume density, its Mellin transform, and a two-stage product convolution. We also record an endpoint-matching calibration and the four-layer Benincasa--Dowker coefficient vector within its fixed ansatz. None of these results proves that the proposed stochastic growth process has sublinear width, that its literal birth-order conditioning reproduces the desired continuum moments, or that semantic stitching yields the Einstein--Hilbert action. Those are stated as falsifiable open problems.
+\end{abstract}
+\tableofcontents
+
+\section{Scope, state space, and status conventions}
+
+The purpose of this dossier is to collect the mathematical results that can be established without assuming the central Reality-Stitching Continuum Reconstruction Conjecture (RS-CRC). The framework is motivated by contextuality and causal-set theory, but it is not a derivation of quantum gravity. Contextuality as an obstruction to global sections has a rigorous sheaf-theoretic formulation \cite{AbramskyBrandenburger2011}; causal sets provide a locally finite partially ordered kinematics for spacetime \cite{Bombelli1987,RideoutSorkin2000}. The proposed link between these subjects remains a research hypothesis.
+
+\begin{definition}[Semantic-causal state]
+A finite semantic-causal state is a tuple
+\begin{equation}
+ \Xi_N=(\mathcal H_N,T_N,\mu_N,\mathcal E_N,D_N,O_N),
+ \label{eq:Xi}
+\end{equation}
+where $\mathcal H_N$ is a finite partially ordered set of horizons or events, $T_N$ assigns a local theory to each horizon, $\mu_N$ assigns a local probability model, $\mathcal E_N$ records interpretation or translation maps, $D_N$ is a semantic discrepancy functional, and $O_N$ specifies the shared observable interface. Each component must be given a concrete category, signature, and measurable structure in any application.
+\end{definition}
+
+For an order ideal $I\subseteq\mathcal H_N$, let $u=|I|/N$ and define
+\begin{equation}
+ q_N(I)=u(1-u)+N^{-2}.
+\end{equation}
+The extensive semantic-entropic weight considered here is
+\begin{equation}
+ \pi_{\beta,\gamma}(I\mid\Xi_N)
+ =Z_N^{-1}\exp\!\left[-\frac{\beta}{N}b_N(I)(N-|I|)
+ +\frac{N}{\gamma}\ln q_N(I)\right],
+ \label{eq:gibbs}
+\end{equation}
+where $b_N(I)\ge0$ is an explicitly chosen boundary statistic and $\beta,\gamma>0$. This is a model definition; its probabilistic consequences depend on the choice of $b_N$ and on the poset.
+
+We use four status labels: \emph{proved} means a theorem follows from stated hypotheses; \emph{conditional} means the implication is rigorous but its hypotheses are not derived by the framework; \emph{open} means no proof or counterexample is presently supplied; \emph{disproved as stated} means a specified counterexample or incompatibility invalidates the claim.
+
+\section{Theorems 1--2: independent contexts and categorical uniqueness}
+
+\begin{definition}[Independent many-sorted local theories]
+Let $L_i$ be many-sorted first-order signatures whose sorts and nonlogical symbols are pairwise disjoint. Let $T_i$ be a consistent theory using only the sorts and symbols of $L_i$. Assume there are no cross-sort axioms, shared nonlogical symbols, or cardinality constraints coupling different $i$.
+\end{definition}
+
+\begin{theorem}[Disjoint-sort buffer existence and conservativity]\label{thm:buffer}
+For a finite family of independent many-sorted local theories $T_i$ as above, the union $T=\bigcup_iT_i$ is consistent. Moreover, for each $i$, the union is conservative over $T_i$ for sentences in the language $L_i$: if $T\vdash\varphi$ with $\varphi$ an $L_i$-sentence, then $T_i\vdash\varphi$. If each local embedding of signatures is injective and each translation is a conservative definitional extension, the translation is faithful on the original language.
+\end{theorem}
+\begin{proof}
+For every $i$, choose a model $M_i\models T_i$. Form the many-sorted structure $M$ whose $L_i$-sorts and interpretations are those of $M_i$. Because the sorts and nonlogical symbols are disjoint and no axiom couples distinct components, each $M_i$ remains a reduct of $M$ and $M\models T$. Hence the union is consistent.
+
+For conservativity, suppose $T\nvdash\varphi$ were false, so $T\vdash\varphi$ for an $L_i$-sentence. By completeness, if $T_i\nvdash\varphi$, there exists $M_i\models T_i\cup\{\neg\varphi\}$. Choose arbitrary models of all other consistent $T_j$ and combine them with $M_i$ exactly as above. The resulting model satisfies $T\cup\{\neg\varphi\}$, contradicting $T\vdash\varphi$. Thus $T_i\vdash\varphi$.
+
+An injective signature map preserves distinctions between source symbols. A conservative definitional extension adds only symbols whose interpretations are uniquely definable in the source theory; consequently it introduces no new source-language consequences and identifies no distinct source formulas. This is the claimed faithfulness. The independence assumptions are essential: common cardinality constraints, shared observables, or cross-sort axioms can obstruct the construction.
+\end{proof}
+
+\begin{theorem}[Uniqueness of a minimal buffer groupoid]\label{thm:groupoid}
+Let $\mathsf{Buf}_{\min}$ be the groupoid whose objects are minimal-cost buffers and whose arrows are admissible buffer isomorphisms. If it is nonempty and connected and every object has only the identity automorphism, then $\mathsf{Buf}_{\min}$ is equivalent to the terminal groupoid. In particular, any two minimal buffers are related by exactly one isomorphism.
+\end{theorem}
+\begin{proof}
+Nonemptiness supplies an object $B_0$. Connectedness supplies at least one arrow $B_0\to B$ for every object $B$. If two arrows $f,g:B_0\to B$ existed, then $g^{-1}f$ would be an automorphism of $B_0$, hence the identity. Thus $f=g$. The same argument applies to every pair of objects. The functor from this groupoid to the terminal groupoid is fully faithful and essentially surjective, hence an equivalence.\end{proof}
+
+\begin{remark}
+The theorem is a precise uniqueness criterion, not a proof that a particular semantic cost functional has a unique minimizing buffer. Existence, connectedness, and trivial automorphisms must be verified separately for the chosen model.
+\end{remark}
+
+\section{Theorems 3--4: quantum information projection and CHSH geometry}
+
+Let $\mathcal D_d$ be the compact convex set of density matrices on $\mathbb C^d$. For a nonempty compact convex feasible set $\mathcal F\subseteq\mathcal D_d$, define the quantum relative entropy to the maximally mixed state by
+\begin{equation}
+ D(\rho\Vert I_d/d)=\Tr\rho(\ln\rho-\ln(I_d/d))=\ln d-S(\rho).
+\end{equation}
+
+\begin{theorem}[Finite-dimensional quantum information projection]\label{thm:qip}
+For every nonempty compact convex $\mathcal F\subseteq\mathcal D_d$, the optimization problem
+\begin{equation}
+ \rho^*=\arg\min_{\rho\in\mathcal F}D(\rho\Vert I_d/d)
+ \label{eq:qip}
+\end{equation}
+has a unique solution. If $\mathcal F=\mathcal D_d$, then $\rho^*=I_d/d$. For a general feasible set, $\rho^*$ is the unique maximum-von-Neumann-entropy state in $\mathcal F$.
+\end{theorem}
+\begin{proof}
+The density-matrix set is compact in finite dimension, and $D(\rho\Vert I_d/d)$ is continuous, so a minimum exists on nonempty compact $\mathcal F$. The function $x\mapsto x\ln x$ is strictly convex on $[0,\infty)$; spectral functional calculus implies $\Tr\rho\ln\rho$ is strictly convex on density matrices. Thus two distinct minimizers would have a midpoint with strictly smaller objective, contradicting minimality. Since $D=\ln d-S$, minimizing relative entropy is equivalent to maximizing entropy. Over all density matrices, entropy is uniquely maximized by $I_d/d$.\end{proof}
+
+\begin{remark}
+An unconditional projection is not defined until the feasible set is specified. Equation~\eqref{eq:qip} is the precise statement. It does not claim that arbitrary empirical correlations are quantum-realizable; it projects only onto the chosen nonempty feasible set.
+\end{remark}
+
+For the CHSH correlator vector write $E=(E_{00},E_{01},E_{10},E_{11})$ and $e=(1,1,1,-1)$. The quantum CHSH region $\mathcal Q_{\rm CHSH}$ is contained in the half-space $e\cdot E\le2\sqrt2$ by Tsirelson's inequality \cite{Cirelson1980}. The PR-box point is $e$.
+
+\begin{theorem}[Euclidean projection of the PR correlator]\label{thm:pr}
+Assume the quantum CHSH correlator set is convex and contains
+\begin{equation}
+ E^*=\frac{e}{\sqrt2}.
+\end{equation}
+Then the unique Euclidean projection of $e$ onto $\mathcal Q_{\rm CHSH}$ is $E^*$, and
+\begin{equation}
+ \|e-E^*\|_2^2=6-4\sqrt2,\qquad |S_{\rm CHSH}(E^*)|=2\sqrt2.
+\end{equation}
+The point $E^*$ is realized by a maximally entangled two-qubit Bell state with suitable coplanar Pauli observables; the state realization is not unique without quotienting local unitaries and measurement relabellings.
+\end{theorem}
+\begin{proof}
+The candidate $E^*=e/\sqrt2$ satisfies $e\cdot E^*=4/\sqrt2=2\sqrt2$. For every quantum $E$, Tsirelson's bound gives $e\cdot(E-E^*)\le0$. Since $e-E^*=(1-1/\sqrt2)e$, we have
+\begin{equation}
+ (e-E^*)\cdot(E-E^*)\le0.
+\end{equation}
+This is the projection variational inequality for a closed convex set and proves that $E^*$ is the Euclidean projection. Strict convexity of squared Euclidean distance makes the projected vector unique. Finally, $\|e-E^*\|^2=4(1-1/\sqrt2)^2=6-4\sqrt2$. A Bell-state realization follows by choosing two orthogonal spin directions on one side and bisecting their sum and difference on the other, with the signs arranged for the CHSH convention. Local-unitary and relabelling equivalences prevent a unique state-level conclusion.\end{proof}
+
+\section{Theorems 5--6: order-ideal growth, chain recurrences, and width}
+
+\begin{definition}[Order-ideal attachment]
+Let $P_N$ be a finite poset and let $I_N\subseteq P_N$ be an order ideal (down-set). Adjoin a new maximal element $z$ and declare $x\prec z$ for every $x\in I_N$, taking the transitive closure and adding no relations from $z$ to old elements.
+\end{definition}
+
+\begin{theorem}[Order preservation and incremental chain counts]\label{thm:chains}
+The ideal attachment produces a poset $P_{N+1}$ and leaves the induced order on $P_N$ unchanged. If $C_k(P)$ denotes the number of $k$-element chains and $C_1(I)=|I|$, then for $k\ge2$,
+\begin{equation}
+ \boxed{C_k(P_{N+1})=C_k(P_N)+C_{k-1}(I_N).}
+ \label{eq:chainrec}
+\end{equation}
+\end{theorem}
+\begin{proof}
+No cycle can be created because the new element is maximal and has no outgoing order relations. The transitive closure cannot add a relation between two old elements, since any new path through $z$ would have to leave $z$, which is impossible. Thus the old induced order is unchanged.
+
+Every new $k$-chain must contain $z$, and because $z$ is maximal it must end at $z$. Removing $z$ from such a chain gives a $(k-1)$-chain entirely contained in the set of elements below $z$, which is exactly $I_N$. Conversely, every $(k-1)$-chain in $I_N$ extends uniquely by appending $z$. This bijection proves \eqref{eq:chainrec}.\end{proof}
+
+\begin{theorem}[Endpoint suppression for a specified extensive kernel]\label{thm:endpoints}
+Suppose $q_N(I)=u(1-u)+N^{-2}$ and the unnormalized weight is
+\begin{equation}
+ w_N(I)=\exp\left[-\frac{\beta}{N}b_N(I)(N-|I|)\right]q_N(I)^{N/\gamma}.
+\end{equation}
+Assume the empty and full ideals have $b_N=0$, and that the poset has a singleton ideal $I_1$ with $b_N(I_1)=1$. Then
+\begin{equation}
+ \boxed{\Prob(I_N^*\in\{\varnothing,P_N\})
+ \le2e^{\beta(N-1)/N}N^{-N/\gamma}.}
+ \label{eq:endpointbound}
+\end{equation}
+For fixed $\beta,\gamma>0$, endpoint attachments occur only finitely often almost surely along a process for which this bound holds at each $N$.
+\end{theorem}
+\begin{proof}
+For $I=\varnothing$ or $I=P_N$, one has $q_N=N^{-2}$, so each endpoint weight is $N^{-2N/\gamma}$. For the singleton ideal, $u=1/N$ and
+\begin{equation}
+ q_N(I_1)=\frac1N\left(1-\frac1N\right)+\frac1{N^2}=\frac1N.
+\end{equation}
+Its weight is $e^{-\beta(N-1)/N}N^{-N/\gamma}$. Since the partition function is at least this weight, each endpoint probability is at most $e^{\beta(N-1)/N}N^{-N/\gamma}$. Summing the two bounds gives \eqref{eq:endpointbound}.
+
+The series $\sum_N e^{\beta(N-1)/N}N^{-N/\gamma}$ converges. The first Borel--Cantelli lemma therefore implies that endpoint attachments occur only finitely often.\end{proof}
+
+\paragraph{Dilworth height implication (conditional).}
+For every finite poset with $N$ elements and width $W_N$, Dilworth's theorem partitions the poset into $W_N$ chains. At least one chain therefore contains at least $N/W_N$ elements, so
+\begin{equation}
+ h_N\ge\left\lceil\frac{N}{W_N}\right\rceil.
+\end{equation}
+Consequently, if a sequence of posets satisfies $W_N=o(N)$ almost surely, then $h_N\to\infty$ almost surely. This implication is rigorous, but the required sublinear-width hypothesis is not proved by the Gibbs kernel below.
+
+\begin{remark}[The unresolved width theorem]
+The endpoint estimate \eqref{eq:endpointbound} does not imply $W_N=o(N)$. It controls only empty and full attachments. The required summable estimate for width-increasing events has not been proved. Therefore the height conclusion is conditional on sublinear width, not an unconditional consequence of the Gibbs kernel.
+\end{remark}
+
+\section{Theorems 7--8: four-dimensional Minkowski statistics}
+
+Let $U$ be the normalized volume of the causal past of a uniformly sampled point in a four-dimensional Minkowski Alexandrov interval. Put the endpoints at $t=0$ and $t=1$ in units of their proper-time separation. At time $x$, the spatial slice is a ball of radius $m(x)=\min\{x,1-x\}$. If $s$ is the radial distance from the spatial centre, the normalized past-volume fraction is
+\begin{equation}
+ U=(x^2-s^2)^2.
+\end{equation}
+The spacetime volume element is proportional to $s^2\,ds\,dx$, and
+$\int_0^1m(x)^3/3\,dx=1/96$. Consequently the cumulative distribution is
+\begin{equation}
+ F_4(u)=96\int_0^1\frac{1}{3}
+ \left[m(x)^3-\bigl(x^2-\sqrt u\bigr)_+^{3/2}\right]_+\,dx,
+ \label{eq:cdf-integral}
+\end{equation}
+where $z_+=\max\{z,0\}$. Splitting the integral at $x=1/2$, $x=u^{1/4}$, and $x=(1+\sqrt u)/2$ and integrating the elementary powers gives
+\begin{equation}
+ F_4(u)=6\sqrt u-2u^{3/2}+3u\ln u-3u,
+ \qquad 0<u<1.
+\end{equation}
+Differentiation gives the density
+\begin{equation}
+ \boxed{p_4(u)=3\frac{1-u}{\sqrt u}+3\ln u,\quad 0<u<1.}
+ \label{eq:p4}
+\end{equation}
+
+\begin{theorem}[Four-dimensional past-volume moments and Mellin transform]\label{thm:mellin}
+For $k\ge0$,
+\begin{equation}
+ \boxed{\E[U^k]=\frac{3}{(2k+1)(2k+3)(k+1)^2}.}
+ \label{eq:moments}
+\end{equation}
+For $\Re s>1/2$, the Mellin transform is
+\begin{equation}
+ \boxed{\mathcal M[p_4](s)=\int_0^1u^{s-1}p_4(u)\dd u
+ =\frac{3}{(2s-1)(2s+1)s^2}.}
+ \label{eq:mellin}
+\end{equation}
+In particular, $\E U=1/20$, $\E U^2=1/105$, $\E U^3=1/336$, and the continuum ordering fraction is $r_4=2\E U=1/10$.
+\end{theorem}
+\begin{proof}
+For the moments, integrate \eqref{eq:p4} term by term:
+\begin{align*}
+\E U^k
+&=3\int_0^1u^{k-1/2}(1-u)\dd u
+ +3\int_0^1u^k\ln u\dd u\\
+&=3\left(\frac1{k+1/2}-\frac1{k+3/2}\right)
+ -\frac3{(k+1)^2}\\
+&=\frac{3}{(2k+1)(2k+3)(k+1)^2}.
+\end{align*}
+For the Mellin transform,
+\begin{align*}
+\mathcal M[p_4](s)
+&=3\left(\frac1{s-1/2}-\frac1{s+1/2}\right)-\frac3{s^2}\\
+&=\frac{3}{(2s-1)(2s+1)s^2}.
+\end{align*}
+The ordering fraction is twice the one-sided probability that a randomly chosen point lies in the past of another point.\end{proof}
+
+\begin{theorem}[Two-stage product convolution]\label{thm:product}
+If $U_1,U_2$ are independent with density $p_4$ and $W=U_1U_2$, then
+\begin{equation}
+ p_{4,2}(w)=\int_w^1p_4(u)p_4(w/u)\frac{\dd u}{u},\qquad0<w<1,
+\end{equation}
+and equivalently
+\begin{equation}
+\boxed{\begin{aligned}
+p_{4,2}(w)={}&90\left(\sqrt w-\frac1{\sqrt w}\right)
+-9\left(\sqrt w+\frac1{\sqrt w}\right)\ln w\\
+&-72\ln w-\frac32(\ln w)^3.
+\end{aligned}}
+\label{eq:productdensity}
+\end{equation}
+Its Mellin transform is $\mathcal M[p_{4,2}](s)=\mathcal M[p_4](s)^2$.
+\end{theorem}
+\begin{proof}
+The density formula is the standard change-of-variables formula for the product of two independent positive random variables. The Mellin transform factorizes by independence. Substitution of \eqref{eq:p4} into the convolution integral and elementary integration of powers and logarithms yields \eqref{eq:productdensity}. It is normalized and has moments $\E W^k=(\E U^k)^2$.\end{proof}
+
+\subsection{Endpoint matching and what it does not prove}
+Define
+\begin{equation}
+ p_\lambda(u)=Z(\lambda)^{-1}u^{-1/2}(1-u)^3
+ \exp[-\lambda u^{3/4}(1-u)^{7/4}],
+\end{equation}
+where
+\begin{equation}
+ Z(\lambda)=\int_0^1u^{-1/2}(1-u)^3
+ e^{-\lambda u^{3/4}(1-u)^{7/4}}\dd u.
+\end{equation}
+
+\begin{proposition}[Unique leading-endpoint calibration]\label{prop:lambda}
+There is a unique $\lambda_{L^2}>0$ such that $Z(\lambda_{L^2})=1/3$. Numerically,
+\begin{equation}
+ \boxed{\lambda_{L^2}\approx13.16662589413.}
+\end{equation}
+At this value $p_\lambda$ and $p_4$ have the same leading $3u^{-1/2}$ singular coefficient as $u\downarrow0$, and $p_4-p_\lambda\in L^2(0,1)$.
+\end{proposition}
+\begin{proof}
+At $\lambda=0$, $Z(0)=B(1/2,4)=32/35$. Differentiation under the integral gives $Z'(\lambda)<0$. Dominated convergence gives $Z(\lambda)\to0$ as $\lambda\to\infty$. Continuity and strict monotonicity yield exactly one root of $Z=1/3$. Numerical quadrature and a bracketed scalar root solver give the displayed value.
+
+At the selected value, $Z^{-1}=3$. Both densities therefore have leading term $3u^{-1/2}$ at the left endpoint. Their difference is at worst logarithmic there, and $\int_0^1(\ln u)^2\dd u<\infty$. At the right endpoint both are bounded by integrable powers and logarithms. Thus the difference is in $L^2(0,1)$. This is endpoint matching, not a proof that $\lambda_{L^2}$ minimizes the full $L^2$ error or matches all moments.\end{proof}
+
+\subsection{Sequential targets and the birth-order obstruction}
+For a hypothetical sequential attachment law with incremental constants $m_1,m_2,m_3$, the chain recurrences give leading coefficients $C_{2,N}\sim(m_1/2)N^2$, $C_{3,N}\sim(m_2/3)N^3$, and $C_{4,N}\sim(m_3/4)N^4$, provided the corresponding normalized increments converge in a manner permitting summation. The proposed 4D benchmark can be encoded by
+\begin{equation}
+ m_1=\frac1{10},\qquad m_2=\frac1{700},\qquad m_3=\frac1{176400},
+\end{equation}
+which gives
+\begin{equation}
+ r_\infty=m_1=\frac1{10},\qquad
+ \mathcal Q_3=\frac{4m_2}{3m_1^2}=\frac4{21},\qquad
+ \mathcal Q_4=\frac{2m_3}{m_1^3}=\frac5{441}.
+\end{equation}
+These are falsifiable target values, not established outputs of the present growth kernel.
+
+In particular, the proposed birth-order moment identity $(k+1)\E[U^k]$ is not obtained by selecting the point with maximum coordinate time among an i.i.d. sample in a fixed Minkowski diamond. That maximum-time point converges to the future tip, and the fraction of previous points in its chronological past converges to one. Thus the literal maximum-time conditioning does not yield the proposed finite moment sequence. A different sequential sampling law would have to be specified and analyzed.
+
+\subsection{Four-layer curvature coefficients within a fixed ansatz}
+The four-dimensional Benincasa--Dowker construction uses layer weights
+\begin{equation}
+ \boxed{(c_0,c_1,c_2,c_3)=(1,-9,16,-8).}
+\end{equation}
+In the generating-polynomial convention $P(\xi)=\sum_{k=0}^3c_k\xi^k/k!$, this is
+\begin{equation}
+ P(\xi)=1-9\xi+8\xi^2-\frac43\xi^3.
+\end{equation}
+These coefficients are the established 4D four-layer BD weights \cite{BenincasaDowker2010}. Any uniqueness statement is restricted to a fixed four-layer scale-annihilator and normalization ansatz; it is not a uniqueness theorem over all possible causal-set actions. The semantic-to-Einstein--Hilbert bridge is not proved here.
+
+\section{Version evolution: v1.0--v14.0}
+\small
+\begin{longtable}{p{0.09\textwidth}p{0.84\textwidth}}
+\toprule
+Version & Main development and audit outcome\\
+\midrule
+v1.0 & Local horizon theories, semantic discrepancy, and the initial buffer/stitching idea.\\
+v2.0 & Pairwise-versus-global consistency, topological obstruction examples, and the distinction between translation and classical union.\\
+v3.0 & Observable anchoring, sheaf coefficients, well-founded stabilization conditions, and 4D ordering-fraction calibration.\\
+v4.0 & Contextual tags, probability coherence, and explicit separation of Bell contextuality from unrelated cohomology.\\
+v5.0 & Quantum projection and PR-box/CHSH geometry; a quantum optimum is not implied by a semantic minimizer without an objective.\\
+v6.0 & Order-ideal growth, Markov kernels, and exact incremental chain-count recurrences.\\
+v7.0 & Extensive Gibbs action and endpoint attachment suppression; bounds were tied to a specific kernel.\\
+v8.0 & Dilworth width-height implication and explicit caveats on interior volume and internal chain statistics.\\
+v9.0 & Exact 4D Minkowski past-volume density, moments, and Mellin transform.\\
+v10.0 & Joint PR-box projection, scale-invariant boundary coupling, and separation of ordering fraction from higher chain counts.\\
+v11.0 & Endpoint-matched one-parameter density family and finite $L^2$ discrepancy condition.\\
+v12.0 & BD layer coefficients and the need for an explicit semantic-action-to-continuum-action bridge.\\
+v13.0 & Attempted width suppression, vacuum normalization, and sequential chain-moment matching; several claims were corrected.\\
+v14.0 & Birth-time maximum conditioning, 5x5 curvature constraints, and full semantic cut action. The literal birth-order moment claim was disproved; unconditional width control remains open.\\
+\bottomrule
+\end{longtable}
+\normalsize
+
+\section{The RS-CRC: falsifiable conjecture and open bridges}
+
+\begin{conjecture}[Reality-Stitching Continuum Reconstruction (RS-CRC)]\label{conj:rscrc}
+There exists a specified family of local horizon theories, faithful interface maps, and sequential order-ideal transition kernels such that, in a suitable large-$N$ scaling limit: (i) the induced causal posets have sublinear width almost surely; (ii) their normalized chain statistics converge to the four-dimensional Minkowski target values $(r_4,\mathcal Q_3,\mathcal Q_4)=(1/10,4/21,5/441)$ under a precisely specified sampling law; and (iii) a semantic action constructed from the local discrepancy data converges, after renormalization and under a stated sprinkling limit, to a causal-set action whose continuum limit is the Einstein--Hilbert action.
+\end{conjecture}
+
+The conjecture is falsifiable. It fails for any proposed kernel for which width has a positive linear fraction with nonvanishing probability, for which the normalized chain statistics converge to values different from the target, or for which the semantic action fails to converge to the specified causal-set action. The three principal open bridges are:
+\begin{enumerate}[leftmargin=2em]
+\item \textbf{Unconditional width control.} The endpoint estimate and Dilworth's theorem do not prove $W_N=o(N)$. A summable bound on width-increase events is missing.
+\item \textbf{Sequential birth-order compatibility.} Uniform sprinkling and sequential maximal-birth sampling are different ensembles. Literal maximum-coordinate-time conditioning gives past fraction one in the limit, not the proposed finite birth-conditioned moments.
+\item \textbf{Semantic-to-Einstein--Hilbert emergence.} No theorem currently shows that the semantic discrepancy/action converges to the Benincasa--Dowker action or to the Einstein--Hilbert action.
+\end{enumerate}
+
+\subsection{What follows if RS-CRC is proved?}
+If all three bridges are established, the program would provide a mathematically controlled route from compatible local semantic data to a statistical causal order with the correct 4D continuum benchmarks and a continuum gravitational action. This would be a substantial result, but it would not by itself solve quantum gravity: quantization, dynamics, matter coupling, renormalization, and empirical contact would still require separate work.
+
+\subsection{What the proved tools can do now}
+The established results are useful independently of RS-CRC:
+\begin{itemize}[leftmargin=2em]
+\item \textbf{Multi-agent and distributed-system consistency:} the disjoint-sort theorem gives a formal pattern for combining independent typed knowledge bases without introducing cross-context contradictions. Real systems still need explicit shared-interface axioms and conflict policies.
+\item \textbf{Quantum information post-processing:} the finite-dimensional entropy projection gives a unique maximum-entropy state inside a specified compact convex feasible set. This can be used as a mathematically defined regularization or feasibility projection; it is not automatically a physical error-correction protocol.
+\item \textbf{Causal-set simulation benchmarks:} the exact $p_4$ density, Mellin transform, ordering fraction, and BD layer coefficients provide analytic checks for sprinkling and causal-set code. They are benchmark distributions, not evidence that the proposed growth process reproduces them.
+\end{itemize}
+
+\section{Limitations and transparency}
+The framework is a research program, not a completed theory of spacetime. No quantitative claim such as ``40--45 percent proved'' is an objective mathematical measure; any such percentage is only an informal project-management estimate. The proved results above are modular and do not establish the open bridges. Numerical constants and asymptotic targets should be independently reproduced before publication.
+
+\paragraph{AI transparency.} AI tools assisted with drafting, algebraic checking, code scaffolding, and organization. The author is responsible for all assumptions, proofs, numerical results, citations, and final claims; no external peer review or endorsement is claimed.
+
+\begin{thebibliography}{99}
+\bibitem{AbramskyBrandenburger2011} S. Abramsky and A. Brandenburger, ``The sheaf-theoretic structure of non-locality and contextuality,'' \emph{New J. Phys.} \textbf{13}, 113036 (2011), doi:10.1088/1367-2630/13/11/113036.
+\bibitem{Bombelli1987} L. Bombelli, J. Lee, D. Meyer, and R. D. Sorkin, ``Space-time as a causal set,'' \emph{Phys. Rev. Lett.} \textbf{59}, 521--524 (1987), doi:10.1103/PhysRevLett.59.521.
+\bibitem{RideoutSorkin2000} D. P. Rideout and R. D. Sorkin, ``Classical sequential growth dynamics for causal sets,'' \emph{Phys. Rev. D} \textbf{61}, 024002 (2000), doi:10.1103/PhysRevD.61.024002.
+\bibitem{Cirelson1980} B. S. Cirel'son, ``Quantum generalizations of Bell's inequality,'' \emph{Lett. Math. Phys.} \textbf{4}, 93--100 (1980), doi:10.1007/BF00417500.
+\bibitem{NielsenChuang2010} M. A. Nielsen and I. L. Chuang, \emph{Quantum Computation and Quantum Information}, 10th anniversary ed. (Cambridge University Press, 2010), doi:10.1017/CBO9780511976667.
+\bibitem{BenincasaDowker2010} D. M. T. Benincasa and F. Dowker, ``The scalar curvature of a causal set,'' \emph{Phys. Rev. Lett.} \textbf{104}, 181301 (2010), doi:10.1103/PhysRevLett.104.181301.
+\bibitem{Myrheim1978} J. Myrheim, \emph{Statistical Geometry}, CERN-TH-2538 (1978).
+\bibitem{Meyer1989} D. A. Meyer, \emph{The Dimension of Causal Sets}, Ph.D. thesis, Massachusetts Institute of Technology (1989).
+\bibitem{BottTu1982} R. Bott and L. W. Tu, \emph{Differential Forms in Algebraic Topology} (Springer, 1982).
+\end{thebibliography}
+\end{document}

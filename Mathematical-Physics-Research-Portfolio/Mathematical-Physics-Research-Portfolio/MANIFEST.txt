@@ -1,0 +1,25 @@
+Mathematical Physics Research Portfolio
+Author: Hamid Mustafa
+
+Root files:
+README.md
+.gitignore
+CITATION.cff
+BUILD_VERIFICATION.txt
+MANIFEST.txt
+
+01_Reality_Stitching_Framework/
+01_Reality_Stitching_Framework/reality_stitching_paper.tex
+01_Reality_Stitching_Framework/reality_stitching_paper.pdf
+01_Reality_Stitching_Framework/Reality_Stitching_Executive_Report.docx
+01_Reality_Stitching_Framework/Reality_Stitching_Executive_Report.pdf
+
+02_PBASC_Inverse_Wall_Programming/
+02_PBASC_Inverse_Wall_Programming/pbasc_v8_paper.tex
+02_PBASC_Inverse_Wall_Programming/pbasc_v8_paper.pdf
+02_PBASC_Inverse_Wall_Programming/PBASC_Executive_Report.docx
+02_PBASC_Inverse_Wall_Programming/PBASC_Executive_Report.pdf
+02_PBASC_Inverse_Wall_Programming/simulate_spiral_vortex.py
+02_PBASC_Inverse_Wall_Programming/curl_response_curve.png
+02_PBASC_Inverse_Wall_Programming/curl_response_results.csv
+02_PBASC_Inverse_Wall_Programming/requirements.txt

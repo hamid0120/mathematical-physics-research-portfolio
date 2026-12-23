@@ -1,0 +1,384 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs,array,longtable,enumitem,graphicx,xcolor,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,pdfauthor={Hamid Mustafa},pdftitle={Inverse Wall Programming in Vortex-Driven Annuli: Exact Stationary Measures, Curl Response, and High-Winding Analysis},pdfcreator={pdflatex}}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\A}{\widetilde{\Omega}_g}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\Div}{\operatorname{div}}
+\newcommand{\grad}{\nabla}
+\title{Inverse Wall Programming in Vortex-Driven Annuli\\\large Exact Stationary Measures, Curl Response, and High-Winding Analysis}
+\author{Hamid Mustafa\\[2pt]\small Independent Mathematical Physics Research Program}
+\date{Research dossier -- December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+An overdamped diffusion on an annulus is driven by a radial potential and a topological azimuthal vortex. Cutting the annulus along a smooth reflecting curve makes the angular coordinate single-valued and produces an exact zero-current stationary density. The radial marginal depends on the wall through the effective potential $U_{\rm eff}=V-\omega g$, which yields an exact inverse-design formula for any smooth positive target radial density. We derive the reversible Dirichlet form and identify why a universal inverse-square arc-length spectral-gap law is not justified for the full domain. For a non-exact azimuthal perturbation, we formulate the linear-response problem weakly, prove zero radial response for a straight cut, establish a strictly positive initial winding derivative, and derive high-winding decay conditional on a positive limiting spectral gap. A reproducible bilinear $Q_1$ finite-element calculation is included. Global positivity of the response and uniqueness of the finite maximizing winding remain open.
+\end{abstract}
+\tableofcontents
+
+\section{Model and geometric setup}
+Let $0<r_1<r_2$, $T>0$, $V\in C^2([r_1,r_2])$, and $\omega>0$. The annulus is cut open along a smooth profile $g\in C^2([r_1,r_2])$ and represented on the angular cover by
+\begin{equation}
+ \widetilde\Omega_g=\{(r,\theta):r_1\le r\le r_2,\quad g(r)\le\theta\le g(r)+2\pi\}.
+ \label{eq:domain}
+\end{equation}
+Set $\eta=\theta-g(r)\in[0,2\pi]$. The physical area form is
+\begin{equation}
+ dA=r\,dr\,d\eta.
+\end{equation}
+The base drift is
+\begin{equation}
+ b_0=-V'(r)e_r+\frac{\omega}{r}e_\theta.
+\end{equation}
+The vortex is locally curl-free but has nonzero period around the uncut annulus:
+\begin{equation}
+ \oint_{|x|=r}F_0\cdot dx=2\pi\omega.
+\end{equation}
+On the cut-open domain, the unwrapped angle is single-valued and $F_0=\nabla(\omega\theta)$. We impose reflecting conditions on both spiral banks and on the inner and outer circular boundaries. This is an ideal hard-wall model; a physical realization must additionally account for wall thickness, finite clearance, and roughness. The Fokker--Planck and reflected-diffusion framework follows standard treatments of diffusion generators and boundary-value problems \cite{Risken1989,Evans2010}. Non-equilibrium cycle affinities and stationary currents are conventionally organized through network thermodynamics \cite{Schnakenberg1976}; Brownian-motor reviews discuss the broader role of driven fluctuations and geometric asymmetry \cite{Reimann2002,HanggiMarchesoni2009}. Small-noise concentration and convergence-to-equilibrium questions are related to quasipotential and functional-inequality methods \cite{FreidlinWentzell2012,CattiauxGuillin2009}. The finite-element discretization uses standard bilinear Galerkin ideas \cite{StrangFix1973}.
+
+\section{Lemma 1: exact density and inverse wall programming}
+\begin{lemma}[Zero-current stationary density]\label{lem:density}
+The reflected diffusion has the unique invariant density relative to physical area
+\begin{equation}
+ \boxed{\rho_g(r,\eta)=\mathcal Z_g(T)^{-1}
+ \exp\left(\frac{\omega g(r)+\omega\eta-V(r)}{T}\right),}
+ \label{eq:density}
+\end{equation}
+where
+\begin{equation}
+ \mathcal Z_g(T)=\int_{r_1}^{r_2}\int_0^{2\pi}
+ r\exp\left(\frac{\omega g(r)+\omega\eta-V(r)}{T}\right)d\eta\,dr.
+\end{equation}
+The stationary probability current vanishes identically.
+\end{lemma}
+\begin{proof}
+On the cut-open domain define $U(r,\theta)=V(r)-\omega\theta$. Then $b_0=-\nabla U$. The Fokker--Planck current is $J=-\rho\nabla U-T\nabla\rho$. For $\rho=Z^{-1}e^{-U/T}$, direct differentiation gives $J=0$. This verifies stationarity and every reflecting condition. The domain is compact and connected, and the diffusion is uniformly elliptic for $T>0$; standard ergodicity of a connected reflected uniformly elliptic diffusion gives uniqueness.\end{proof}
+
+The radial marginal is obtained by integrating over $\eta$:
+\begin{equation}
+ \boxed{P_g(r)=\frac{r e^{-U_{\rm eff}(r)/T}}
+ {Z_g^{\rm rad}(T)},\qquad
+ U_{\rm eff}(r)=V(r)-\omega g(r),}
+ \label{eq:marginal}
+\end{equation}
+where $Z_g^{\rm rad}=\int_{r_1}^{r_2}r e^{-U_{\rm eff}(r)/T}dr$.
+
+\begin{theorem}[Inverse wall-programming theorem]\label{thm:inverse}
+Let $P_{\rm target}\in C^2([r_1,r_2])$ be strictly positive and normalized. The unique wall profiles producing this radial marginal, up to rigid angular rotation, are
+\begin{equation}
+ \boxed{g(r)=\frac{V(r)+T\ln(P_{\rm target}(r)/r)}{\omega}+C.}
+ \label{eq:inverse}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Equation~\eqref{eq:marginal} implies $U_{\rm eff}=-T\ln(P_{\rm target}/r)+C_0$. Since $U_{\rm eff}=V-\omega g$, solving for $g$ gives \eqref{eq:inverse}. Conversely, substitution reconstructs the target density after normalization. The additive constant shifts both banks by the same angular amount and has no effect on the radial marginal.\end{proof}
+
+\subsection{Design corollaries}
+\begin{corollary}[Straight cut]
+If $g'=0$, then $U_{\rm eff}=V-\mathrm{constant}$ and the radial law is unchanged.
+\end{corollary}
+\begin{corollary}[Potential flattening]
+If $g'=V'/\omega$, then $U_{\rm eff}$ is constant. The area density is uniform, and the radial marginal is proportional to $r$.
+\end{corollary}
+\begin{corollary}[Logarithmic spiral]
+For $g_\kappa(r)=\kappa\ln(r/r_1)$, if
+\begin{equation}
+ \omega\kappa>r_2\max_{r\in[r_1,r_2]}V'(r),
+ \label{eq:outer}
+\end{equation}
+then $U_{\rm eff}'(r)<0$ throughout the annulus, and the stationary radial measure concentrates at $r_2$ as $T\to0^+$.
+\end{corollary}
+\begin{corollary}[Interior ring trap]
+For $r_*\in(r_1,r_2)$ and $\gamma>0$, the wall
+\begin{equation}
+ g(r)=\frac{V(r)-\gamma(r-r_*)^2}{\omega}
+\end{equation}
+produces $U_{\rm eff}=\gamma(r-r_*)^2$ and concentration at $r_*$ as $T\to0^+$.
+\end{corollary}
+
+\section{Spectral gap: exact variational form and a conditional limit}
+The reversible Dirichlet form is
+\begin{equation}
+ \lambda_1(\kappa)=\inf_{\Var_{\mu_\kappa}(\phi)>0}
+ T\frac{\int|\nabla\phi|^2d\mu_\kappa}
+ {\Var_{\mu_\kappa}(\phi)}.
+\end{equation}
+For $g_\kappa=\kappa\ln(r/r_1)$, the physical metric in $x=\ln(r/r_1)$ and $\eta$ coordinates is
+\begin{equation}
+ ds^2=r^2\big(dx^2+(d\eta+\kappa dx)^2\big),
+\end{equation}
+so
+\begin{equation}
+ |\nabla\phi|^2=\frac1{r^2}
+ \left[(\phi_x-\kappa\phi_\eta)^2+\phi_\eta^2\right].
+\end{equation}
+For radial test functions $\phi=\psi(s(r))$, where $ds=\sqrt{1+r^2g'^2}dr$, the metric factor appears in the Dirichlet energy as well as in the arc length. Thus an $L(g)^{-2}$ upper bound is not automatic: the variance under the programmed radial measure must also be controlled.
+
+\begin{proposition}[High-winding spectral limit, under weighted compactness]\label{prop:gap}
+Assume the transformed Neumann forms converge in the Mosco sense under $t=\kappa(A-x)$ and $u=t-\eta$, with uniform weighted tail control. Then
+\begin{equation}
+ \lim_{\kappa\to\infty}\lambda_1(\kappa)
+ =\frac{T}{r_2^2}\lambda_P(\omega/T)>0,
+\end{equation}
+where $\lambda_P(a)$ is the Poincar\'e spectral gap of the probability density proportional to $w(u)e^{-au}$ on $u\in[-2\pi,\infty)$, with
+\begin{equation}
+ w(u)=\begin{cases}u+2\pi,&-2\pi\le u<0,\\2\pi,&u\ge0.\end{cases}
+\end{equation}
+The weighted one-dimensional Poincar\'e constant is positive because the density has a finite left endpoint, linear vanishing there, and an exponential right tail.
+\end{proposition}
+\begin{remark}
+The compactness/Mosco hypothesis is the technical bridge for the full spectral-limit statement. It must be verified for any generalized geometry or coefficient regime before the positive limit is used. Even when it holds, it contradicts the naive assertion that the full-domain gap necessarily decays as $\kappa^{-2}$.
+\end{remark}
+
+\section{Theorem 2: first-order non-exact curl response}
+Perturb the force by
+\begin{equation}
+ F_\varepsilon=\left(\frac\omega r+\varepsilon\psi(r)\right)e_\theta,
+ \qquad \psi(r)>0.
+\end{equation}
+The local curl is
+\begin{equation}
+ (\nabla\times F_\varepsilon)_z
+ =\varepsilon\left(\psi'(r)+\frac{\psi(r)}r\right).
+\end{equation}
+For $\psi(r)=r$, this equals $2\varepsilon$.
+
+Write
+\begin{equation}
+ \rho_{\kappa,\varepsilon}
+ =\rho_\kappa(1+\varepsilon h_\kappa+O(\varepsilon^2)),
+ \qquad \int h_\kappa d\mu_\kappa=0.
+\end{equation}
+The first-order current is $J_1=\rho_\kappa(F_1-T\nabla h_\kappa)$. In the interior, stationarity gives the strong equation
+\begin{equation}
+ \boxed{\nabla\cdot(\rho_\kappa\nabla h_\kappa)
+ =\frac{1}{T}\nabla\cdot(\rho_\kappa F_1)
+ =\frac{\omega\psi(r)}{rT^2}\rho_\kappa.}
+ \label{eq:strong-h}
+\end{equation}
+The zero-normal-current condition is $n\cdot\nabla h_\kappa=T^{-1}n\cdot F_1$. On the two spiral banks and the circular walls this becomes
+\begin{align}
+-rg'(r)\,\partial_r h_\kappa
+ +\left(rg'(r)^2+\frac1r\right)\partial_\eta h_\kappa
+ &=\frac{\psi(r)}{T}, &&\eta=0,2\pi,\\
+\partial_r h_\kappa-g'(r)\partial_\eta h_\kappa&=0, &&r=r_1,r_2.
+\end{align}
+For $\psi(r)=r$, the right-hand side of the bank condition is $r/T$ and the interior source is $\omega\rho_\kappa/T^2$. Equivalently, stationarity and the boundary conditions are encoded by the weak equation
+\begin{equation}
+ \boxed{T\int\nabla h_\kappa\cdot\nabla\varphi\,d\mu_\kappa
+ =\int F_1\cdot\nabla\varphi\,d\mu_\kappa,
+ \quad \varphi\in H^1(\widetilde\Omega_\kappa).}
+ \label{eq:weak-h}
+\end{equation}
+The first-order radial response is
+\begin{equation}
+ \boxed{S_\kappa=
+ \left.\frac{d}{d\varepsilon}\langle r\rangle_{\kappa,\varepsilon}\right|_0
+ =\int(r-\bar r_\kappa)h_\kappa d\mu_\kappa.}
+ \label{eq:S}
+\end{equation}
+Equivalently, let $u_\kappa$ solve $-L_0u_\kappa=r-\bar r_\kappa$ with zero mean and reflecting Neumann data. Symmetry of the Dirichlet form gives
+\begin{equation}
+ S_\kappa=\int F_1\cdot\nabla u_\kappa d\mu_\kappa
+ =\int\frac{\psi(r)}r\partial_\eta u_\kappa d\mu_\kappa.
+\end{equation}
+
+\begin{theorem}[Straight-wall insensitivity]\label{thm:straight}
+For $g\equiv\mathrm{constant}$, the stationary radial marginal is exactly independent of any purely azimuthal perturbation $F_\varepsilon=(\omega/r+\varepsilon\psi(r))e_\theta$. In particular, $S_0=0$.
+\end{theorem}
+\begin{proof}
+Integrate the stationary Fokker--Planck equation over the periodic angular interval. The angular flux term vanishes by periodic matching (or by the cut-bank zero-flux condition). The radial marginal $R(r)=\int_0^{2\pi}\rho(r,\theta)d\theta$ therefore obeys $V'(r)R+TR'=0$. Hence $R\propto e^{-V/T}$ and the radial probability density relative to $dr$ is proportional to $r e^{-V/T}$, independent of the azimuthal drift.\end{proof}
+
+\subsection{Small-winding sign theorem}
+Use $x=\ln(r/r_1)$ and write $a=\omega/T$, $p(x)=e^{-V(r(x))/T}$ and $b(x)=rV'(r)/T$. The base generator is
+\begin{equation}
+ L_\kappa=\frac{T}{r^2}\left[\partial_{xx}-2\kappa\partial_{x\eta}
+ +(1+\kappa^2)\partial_{\eta\eta}-b\partial_x+(\kappa b+a)\partial_\eta\right].
+ \label{eq:generator}
+\end{equation}
+At $\kappa=0$, $u_0$ is independent of $\eta$ and solves
+\begin{equation}
+ -\frac{T}{r^2p}(pu_0')'=r-\bar r_0,
+ \qquad u_0'(0)=u_0'(A)=0.
+\end{equation}
+Integration gives
+\begin{equation}
+ u_0'(x)=-\frac{1}{T p(x)}\int_0^x(r(y)-\bar r_0)r(y)^2p(y)\,dy.
+ \label{eq:u0prime}
+\end{equation}
+Since $r(y)$ is strictly increasing and $\bar r_0$ is its weighted mean, the integrand changes sign once, from negative to positive, and has zero total integral. Every proper initial integral is strictly negative. Thus
+\begin{equation}
+ \boxed{u_0'(x)>0\quad(0<x<A).}
+\end{equation}
+
+Write $u_\kappa=u_0+\kappa v_1+O(\kappa^2)$ and set $w=\partial_\eta v_1$. Differentiating \eqref{eq:generator} and the Poisson equation at $\kappa=0$ gives
+\begin{equation}
+ L_0w=0.
+\end{equation}
+The spiral-bank Neumann condition is
+\begin{equation}
+ -\kappa u_x+(1+\kappa^2)u_\eta=0.
+\end{equation}
+At first order this gives $w(x,0)=w(x,2\pi)=u_0'(x)$. The radial-wall condition $u_x-\kappa u_\eta=0$ gives $w_x=0$ at $x=0,A$. The strong maximum principle, together with the homogeneous Neumann conditions on the radial sides and nonnegative Dirichlet data on the angular sides, yields $w>0$ in the interior.
+
+For completeness, the separated expansion is as follows. Let $\phi_n$ solve
+\begin{equation}
+ -(p\phi_n')'=\lambda_np\phi_n,
+ \qquad \phi_n'(0)=\phi_n'(A)=0,
+\end{equation}
+with an orthonormal basis in $L^2(pdx)$. Expand $u_0'=\sum_nc_n\phi_n$. For each $n$, let
+\begin{equation}
+ Y_n''+aY_n'-\lambda_nY_n=0,
+ \qquad Y_n(0)=Y_n(2\pi)=1.
+\end{equation}
+Then $w=\sum_nc_n\phi_nY_n$. The exact angular factor, with $\gamma_n=\sqrt{a^2/4+\lambda_n}$, is
+\begin{align}
+Y_n(\eta)=e^{-a\eta/2}\bigg[&\frac{1+e^{a\pi}}{2\cosh(\gamma_n\pi)}
+ \cosh(\gamma_n(\eta-\pi))\\
+&+\frac{e^{a\pi}-1}{2\sinh(\gamma_n\pi)}
+ \sinh(\gamma_n(\eta-\pi))\bigg].
+\end{align}
+Since the invariant density derivative contributes no term when $u_{0,\eta}=0$,
+\begin{equation}
+ \boxed{S_0'=\left.\frac{dS_\kappa}{d\kappa}\right|_{0^+}
+ =\int\frac{\psi(r)}r w\,d\mu_0>0.}
+ \label{eq:positive-slope}
+\end{equation}
+This holds for every smooth radial $V$, all $T,\omega>0$, and continuous strictly positive $\psi$.
+
+\subsection{High-winding response decay}
+Let $h_\kappa$ solve \eqref{eq:weak-h}. Taking $\varphi=h_\kappa$ gives
+Let $\psi_{\max}=\max_{r\in[r_1,r_2]}|\psi(r)|$. Since $|F_1|=|\psi(r)|$, testing with $h_\kappa$ gives
+\begin{equation}
+ T\|\nabla h_\kappa\|_{L^2(\mu_\kappa)}^2
+ \le \psi_{\max}\|\nabla h_\kappa\|_{L^2(\mu_\kappa)},
+\end{equation}
+so $\|\nabla h_\kappa\|\le\psi_{\max}/T$. If the spectral-gap limit in Proposition~\ref{prop:gap} holds, then for large $\kappa$, $\lambda_1(\kappa)\ge\lambda_*>0$, and Poincar\'e gives
+\begin{equation}
+ \|h_\kappa\|_{L^2(\mu_\kappa)}^2
+ \le\frac{\psi_{\max}^2}{T\lambda_*}.
+ \label{eq:hbound}
+\end{equation}
+
+Set $t=\kappa(A-x)$. Then $r=r_2e^{-t/\kappa}$ and, up to normalization,
+\begin{equation}
+ d\mu_\kappa\propto G(r_2e^{-t/\kappa})e^{-\omega t/T}e^{\omega\eta/T}dt\,d\eta,
+ \quad G(r)=r^2e^{-V(r)/T},
+\end{equation}
+with $0\le t\le\kappa A$. Since $G$ is bounded above and below by positive constants,
+\begin{equation}
+ \mathbb E_{\mu_\kappa}[t^2]
+ \le C_t:=\frac{2G_{\max}}
+ {(\omega/T)^2G_{\min}(1-e^{-\omega A/T})}.
+\end{equation}
+Using $r_2-r\le r_2t/\kappa$ yields
+\begin{equation}
+ \boxed{\Var_{\mu_\kappa}(r)\le\frac{r_2^2C_t}{\kappa^2}.}
+\end{equation}
+Finally, Cauchy--Schwarz and \eqref{eq:hbound} imply
+\begin{equation}
+ \boxed{|S_\kappa|
+ \le\sqrt{\Var_{\mu_\kappa}(r)}\,\|h_\kappa\|_2
+ =O(\kappa^{-1}).}
+ \label{eq:decay}
+\end{equation}
+Together with $S_0=0$ and $S_0'>0$, continuity implies at least one finite positive global maximizer of $S_\kappa$. This does not prove uniqueness or global positivity.
+
+\begin{remark}[Open global sign question]
+The equation for $w_\kappa=\partial_\eta u_\kappa$ is homogeneous in the interior, but its bank values depend on the unknown $u_{\kappa,x}$. The maximum principle alone does not determine the sign of those bank values. Global positivity of $S_\kappa$ for all $\kappa>0$ remains open.
+\end{remark}
+
+\section{Theorem 3: cell-weighted convergence}
+Let $D=[r_1,r_2]\times[0,2\pi]$ be partitioned into cells $C$ of diameter at most $h$. Let $\rho$ be a normalized Lipschitz density with respect to physical area. Define the cell-weighted approximation by
+\begin{equation}
+ \rho_h|_C=\frac1{|C|_A}\int_C\rho\,dA,
+ \qquad |C|_A=\int_CdA.
+\end{equation}
+\begin{theorem}[Cell-weighted convergence]\label{thm:cell}
+If $\rho$ is Lipschitz with constant $L_\rho$ on the compact coordinate rectangle, then
+\begin{equation}
+ \boxed{\|\rho_h-\rho\|_{L^1(dA)}\le L_\rho h\,|D|_A.}
+\end{equation}
+Consequently, total variation converges to zero at rate $O(h)$, and expectations of bounded observables converge. For merely continuous $\rho$, the convergence remains valid with the modulus of continuity in place of $L_\rho h$.
+\end{theorem}
+\begin{proof}
+For $x\in C$, the cell average satisfies
+\begin{equation}
+ |\rho_h(x)-\rho(x)|
+ \le\frac1{|C|_A}\int_C|\rho(y)-\rho(x)|dA_y
+ \le L_\rho h.
+\end{equation}
+Integrating over every cell and summing gives the bound. Since both measures are normalized, $\TV(\rho_hdA,\rho dA)=\frac12\|\rho_h-\rho\|_1$. For bounded $f$, the expectation difference is at most $\|f\|_\infty\|\rho_h-\rho\|_1$.\end{proof}
+
+\section{Reproducible finite-element calculation}
+The companion script \texttt{simulate\_spiral\_vortex.py} assembles the weak equation \eqref{eq:weak-h} using bilinear $Q_1$ elements and $2\times2$ Gauss quadrature. The benchmark parameters are
+\begin{equation}
+ r_1=1,\quad r_2=3,\quad \alpha_0=0.2,\quad\omega=1,\quad T=0.5.
+\end{equation}
+The $120\times160$ mesh gives:
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$\kappa$ & $S_\kappa$ & $\bar r_\kappa$ & mesh\\
+\midrule
+0.0 & 0.000000000 & 2.040936907 & $120\times160$\\
+0.5 & 0.586845189 & 2.197823217 & $120\times160$\\
+1.0 & 1.068557567 & 2.329164038 & $120\times160$\\
+2.0 & 1.549222094 & 2.515232967 & $120\times160$\\
+3.0 & 1.615399138 & 2.628432296 & $120\times160$\\
+4.0 & 1.538166645 & 2.700550632 & $120\times160$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The inverse-design consistency check has maximum absolute error $2.22\times10^{-16}$. The table is numerical evidence for the stated parameter set, not a proof of global positivity or uniqueness of the response maximum.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.82\textwidth]{curl_response_curve.png}
+\caption{First-order mean-radius response calculated by the $Q_1$ finite-element script.}
+\end{figure}
+
+\section{Open problems, applications, and physical limitations}
+The proved inverse formula can be used now to design a radial stationary distribution in the ideal reflected-diffusion model. The perturbative theorem gives a rigorous local response to a positive azimuthal curl perturbation, and the cell-weighted theorem provides a simple consistent discretization check.
+
+The following remain open or conditional:
+\begin{enumerate}[leftmargin=2em]
+\item Whether $S_\kappa>0$ for every $\kappa>0$ and every admissible parameter set.
+\item Whether the finite maximizing winding is unique.
+\item Whether the positive limiting spectral gap can be established for broader wall classes without the stated Mosco and weighted-tail hypotheses.
+\item How wall thickness, finite clearance, hydrodynamic interactions, and fabrication tolerances alter the ideal inverse design.
+\end{enumerate}
+
+Potential applications include passive microfluidic particle routing, geometric concentration in lab-on-chip systems, and noise-assisted transport. These are proposed directions, not demonstrated devices. The bulk vortex is an active non-equilibrium drive; the reflecting wall itself performs zero mechanical work in the ideal hard-constraint model.
+
+\section{Conclusion}
+The exact inverse wall-programming theorem is the central established result: $U_{\rm eff}=V-\omega g$ and any smooth positive radial density can be realized, up to normalization and rigid rotation. The curl-response analysis proves a positive initial winding slope and, under a positive limiting gap, decay at high winding and existence of at least one finite response maximizer. Global positivity and uniqueness remain open.
+
+\paragraph{AI transparency.} AI tools assisted with drafting, algebraic checking, code scaffolding, and organization. The author is responsible for all assumptions, proofs, numerical results, citations, and final claims; no external peer review or endorsement is claimed.
+
+\begin{thebibliography}{99}
+\bibitem{Risken1989} H. Risken, \emph{The Fokker--Planck Equation: Methods of Solution and Applications}, 2nd ed. (Springer, 1989).
+\bibitem{Schnakenberg1976} J. Schnakenberg, ``Network theory of microscopic and macroscopic behavior of master equation systems,'' \emph{Rev. Mod. Phys.} \textbf{48}, 571--585 (1976), doi:10.1103/RevModPhys.48.571.
+\bibitem{Reimann2002} P. Reimann, ``Brownian motors: noisy transport far from equilibrium,'' \emph{Phys. Rep.} \textbf{361}, 57--265 (2002), doi:10.1016/S0370-1573(01)00081-3.
+\bibitem{HanggiMarchesoni2009} P. H\"anggi and F. Marchesoni, ``Artificial Brownian motors: controlling transport on the nanoscale,'' \emph{Rev. Mod. Phys.} \textbf{81}, 387--442 (2009), doi:10.1103/RevModPhys.81.387.
+\bibitem{FreidlinWentzell2012} M. I. Freidlin and A. D. Wentzell, \emph{Random Perturbations of Dynamical Systems}, 3rd ed. (Springer, 2012), doi:10.1007/978-3-642-25847-3.
+\bibitem{CattiauxGuillin2009} P. Cattiaux and A. Guillin, ``Trends to equilibrium in total variation distance,'' \emph{Ann. Inst. H. Poincar\'e Probab. Statist.} \textbf{45}, 117--145 (2009).
+\bibitem{Evans2010} L. C. Evans, \emph{Partial Differential Equations}, 2nd ed. (American Mathematical Society, 2010).
+\bibitem{StrangFix1973} G. Strang and G. J. Fix, \emph{An Analysis of the Finite Element Method} (Prentice-Hall, 1973).
+\end{thebibliography}
+\end{document}

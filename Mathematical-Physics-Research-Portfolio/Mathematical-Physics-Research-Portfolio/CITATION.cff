@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "If you use this research portfolio, please cite the relevant project paper and version."
+title: "Mathematical Physics Research Portfolio: Reality-Stitching and PBASC"
+authors:
+  - family-names: Mustafa
+    given-names: Hamid
+type: software
+date-released: 2026-12-23

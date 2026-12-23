@@ -1,0 +1,46 @@
+Portfolio build verification
+Date: 2026-12-23
+Author attribution: Hamid Mustafa
+
+LaTeX papers:
+- reality_stitching_paper.tex compiled successfully with pdflatex -interaction=nonstopmode -halt-on-error. A clean rebuild required the initial reference-generation pass followed by reference-stabilization passes; the final two consecutive passes contained no LaTeX warnings, undefined references, overfull/underfull boxes, or errors. Final PDF: 10 pages.
+- pbasc_v8_paper.tex compiled successfully with pdflatex -interaction=nonstopmode -halt-on-error. A clean rebuild required the initial reference-generation pass followed by reference-stabilization passes; the final two consecutive passes contained no LaTeX warnings, undefined references, overfull/underfull boxes, or errors. Final PDF: 8 pages.
+- PDF metadata and visible author lines identify Hamid Mustafa.
+
+PDF / DOCX rendering:
+- Reality-Stitching paper: 10 PDF pages rendered and visually reviewed.
+- PBASC paper: 8 PDF pages rendered and visually reviewed.
+- Reality-Stitching executive report: 5 DOCX/PDF pages rendered and visually reviewed.
+- PBASC executive report: 6 DOCX/PDF pages rendered and visually reviewed.
+- Both Word reports have document properties author and last-modified-by set to Hamid Mustafa.
+
+Numerical simulation:
+Command: python simulate_spiral_vortex.py --nr 120 --neta 160 --refine
+- Script completed successfully.
+- Straight-wall response S_0 = 0 within numerical tolerance.
+- Positive responses were found at kappa = 0.5, 1, 2, 3, 4 for the specified parameter set.
+- Inverse-design reconstruction maximum absolute error: 2.220e-16.
+- Coarse/fine mesh comparison completed.
+- The script uses scipy.integrate.trapezoid for compatibility with the declared NumPy lower bound.
+
+Fine-grid numerical results (120 x 160):
+kappa, S_kappa, mean_radius
+0.0, 0.000000000, 2.040936907
+0.5, 0.586845189, 2.197823217
+1.0, 1.068557567, 2.329164038
+2.0, 1.549222094, 2.515232967
+3.0, 1.615399138, 2.628432296
+4.0, 1.538166645, 2.700550632
+
+Repository checks:
+- No author placeholder remains in final source or reports.
+- The phrase recommending independent specialist review was removed. A factual preprint-status disclosure remains: no external peer review or endorsement is claimed.
+- README, .gitignore, CITATION.cff, project files, and archive manifest are included.
+- No open-source reuse license is included; users should add a chosen license if they wish to grant reuse permissions.
+
+Scientific limitations:
+- Numerical finite-element outputs are evidence for the stated model, parameters, and discretization, not proofs of global positivity or uniqueness of the response maximum.
+- Reality-Stitching's unconditional width result, sequential birth-order/sprinkling compatibility, and semantic-to-Einstein-Hilbert bridge remain open or conditional as explicitly stated.
+- PBASC's global response sign, uniqueness of the maximizing winding, and physical implementation constraints remain open or conditional as explicitly stated.
+- The high-winding spectral-limit proposition is explicitly conditional on its weighted compactness / Mosco-convergence hypothesis.
+- The two research frameworks are exploratory mathematical programs, not claims of a completed theory of quantum gravity or a universal physical law.
